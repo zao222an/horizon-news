@@ -1,0 +1,171 @@
+{
+  "ai": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "throttle_sec": 0,
+    "languages": [
+      "zh"
+    ],
+    "analysis_concurrency": 2,
+    "enrichment_concurrency": 2
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "tech-news",
+    "profile_settings": {
+      "tech-news": {
+        "threshold": 5.5,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 4.0,
+        "topic_dedup": false
+      },
+      "sports-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      },
+      "gaming-news": {
+        "threshold": 5.0,
+        "topic_dedup": true
+      },
+      "general-news": {
+        "threshold": 6.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "display": {
+    "icon_style": "emoji"
+  },
+  "sources": {
+    "hackernews": {
+      "enabled": false
+    },
+    "rss": [
+      {
+        "name": "Power Electronics News",
+        "url": "https://www.powerelectronicsnews.com/feed/",
+        "enabled": true,
+        "category": "power-electronics",
+        "profile": "tech-news"
+      },
+      {
+        "name": "Electronics Weekly",
+        "url": "https://www.electronicsweekly.com/feed/",
+        "enabled": true,
+        "category": "hardware-industry",
+        "profile": "tech-news"
+      },
+      {
+        "name": "EDN",
+        "url": "https://www.edn.com/feed/",
+        "enabled": true,
+        "category": "hardware-deep-dive",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "Hackaday",
+        "url": "https://hackaday.com/feed/",
+        "enabled": true,
+        "category": "hardware-deep-dive",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "ESPN - Soccer",
+        "url": "https://www.espn.com/espn/rss/soccer/news",
+        "enabled": true,
+        "category": "sports",
+        "profile": "sports-news"
+      },
+      {
+        "name": "ESPN - NBA",
+        "url": "https://www.espn.com/espn/rss/nba/news",
+        "enabled": true,
+        "category": "sports",
+        "profile": "sports-news"
+      },
+      {
+        "name": "BBC Chinese",
+        "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml",
+        "enabled": true,
+        "category": "general-news",
+        "profile": "general-news"
+      },
+      {
+        "name": "Google News - China and World",
+        "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD%E6%96%B0%E9%97%BB+OR+%E5%9B%BD%E9%99%85%E6%96%B0%E9%97%BB+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "enabled": true,
+        "category": "general-news",
+        "profile": "general-news"
+      },
+      {
+        "name": "Google News - Apex Legends",
+        "url": "https://news.google.com/rss/search?q=intitle:%22Apex+Legends%22+when:2d&hl=en-US&gl=US&ceid=US:en",
+        "enabled": true,
+        "category": "gaming",
+        "profile": "gaming-news"
+      },
+      {
+        "name": "Apex Legends - Steam News",
+        "url": "https://store.steampowered.com/feeds/news/app/1172470/?cc=CN&l=schinese",
+        "enabled": true,
+        "category": "gaming",
+        "profile": "gaming-news"
+      }
+    ]
+  },
+  "collection": {
+    "time_window_hours": 24
+  },
+  "digest": {
+    "max_items": 12,
+    "profile_order": [
+      "tech-news",
+      "tech-blog",
+      "sports-news",
+      "gaming-news",
+      "general-news"
+    ],
+    "category_groups": {
+      "hardware": {
+        "name": "电力电子与硬件",
+        "limit": 4,
+        "categories": [
+          "power-electronics",
+          "hardware-industry",
+          "hardware-deep-dive"
+        ]
+      },
+      "sports": {
+        "name": "足球与篮球",
+        "limit": 4,
+        "categories": [
+          "sports"
+        ]
+      },
+      "gaming": {
+        "name": "Apex 英雄",
+        "limit": 2,
+        "categories": [
+          "gaming"
+        ]
+      },
+      "general": {
+        "name": "国内外热点",
+        "limit": 4,
+        "categories": [
+          "general-news"
+        ]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 1
+  }
+}
