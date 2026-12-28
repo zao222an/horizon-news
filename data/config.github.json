@@ -55,13 +55,6 @@
         "profile": "tech-news"
       },
       {
-        "name": "Electronics Weekly",
-        "url": "https://www.electronicsweekly.com/feed/",
-        "enabled": true,
-        "category": "hardware-industry",
-        "profile": "tech-news"
-      },
-      {
         "name": "EDN",
         "url": "https://www.edn.com/feed/",
         "enabled": true,
@@ -139,7 +132,6 @@
         "limit": 4,
         "categories": [
           "power-electronics",
-          "hardware-industry",
           "hardware-deep-dive"
         ]
       },
