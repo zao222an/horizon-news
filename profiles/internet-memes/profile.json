@@ -1,0 +1,37 @@
+{
+  "id": "internet-memes",
+  "name": "Internet Memes",
+  "display_names": {
+    "zh": "社交平台热梗"
+  },
+  "match": "match.md",
+  "analysis": "analysis.md",
+  "content": {
+    "analysis_max_chars": 1500,
+    "enrichment_max_chars": 5000,
+    "sampling": "prefix"
+  },
+  "enrichment": {
+    "prompt": "enrichment.md",
+    "blocks": [
+      {
+        "id": "summary",
+        "type": "section",
+        "tools": [],
+        "primary": true
+      },
+      {
+        "id": "origin",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      },
+      {
+        "id": "usage",
+        "type": "section",
+        "tools": [],
+        "optional": true
+      }
+    ]
+  }
+}

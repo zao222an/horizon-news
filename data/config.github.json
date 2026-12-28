@@ -36,6 +36,10 @@
       "general-news": {
         "threshold": 6.0,
         "topic_dedup": true
+      },
+      "internet-memes": {
+        "threshold": 6.0,
+        "topic_dedup": true
       }
     }
   },
@@ -111,6 +115,27 @@
         "enabled": true,
         "category": "gaming",
         "profile": "gaming-news"
+      },
+      {
+        "name": "Bing News - 网络热梗",
+        "url": "https://www.bing.com/news/search?q=%E7%BD%91%E7%BB%9C%E7%83%AD%E6%A2%97&format=rss&setlang=zh-cn",
+        "enabled": true,
+        "category": "internet-memes",
+        "profile": "internet-memes"
+      },
+      {
+        "name": "Bing News - 微博热搜",
+        "url": "https://www.bing.com/news/search?q=%E5%BE%AE%E5%8D%9A%E7%83%AD%E6%90%9C&format=rss&setlang=zh-cn",
+        "enabled": true,
+        "category": "internet-memes",
+        "profile": "internet-memes"
+      },
+      {
+        "name": "Bing News - 抖音热梗",
+        "url": "https://www.bing.com/news/search?q=%E6%8A%96%E9%9F%B3%E7%83%AD%E6%A2%97&format=rss&setlang=zh-cn",
+        "enabled": true,
+        "category": "internet-memes",
+        "profile": "internet-memes"
       }
     ]
   },
@@ -118,13 +143,14 @@
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": 12,
+    "max_items": 14,
     "profile_order": [
       "tech-news",
       "tech-blog",
       "sports-news",
       "gaming-news",
-      "general-news"
+      "general-news",
+      "internet-memes"
     ],
     "category_groups": {
       "hardware": {
@@ -151,9 +177,16 @@
       },
       "general": {
         "name": "国内外热点",
-        "limit": 4,
+        "limit": 3,
         "categories": [
           "general-news"
+        ]
+      },
+      "memes": {
+        "name": "社交平台热梗",
+        "limit": 2,
+        "categories": [
+          "internet-memes"
         ]
       }
     },
