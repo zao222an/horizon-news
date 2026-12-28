@@ -78,15 +78,15 @@
         "content_extractor": "trafilatura"
       },
       {
-        "name": "ESPN - Soccer",
-        "url": "https://www.espn.com/espn/rss/soccer/news",
+        "name": "The Guardian - Football",
+        "url": "https://www.theguardian.com/football/rss",
         "enabled": true,
         "category": "sports",
         "profile": "sports-news"
       },
       {
-        "name": "ESPN - NBA",
-        "url": "https://www.espn.com/espn/rss/nba/news",
+        "name": "CBS Sports - NBA",
+        "url": "https://www.cbssports.com/rss/headlines/nba/",
         "enabled": true,
         "category": "sports",
         "profile": "sports-news"
