@@ -149,6 +149,7 @@ class DigestSelector:
             response = await self._get_analyzer().client.complete(
                 system=TOPIC_DEDUP_SYSTEM,
                 user=TOPIC_DEDUP_USER.format(items=items_text),
+                max_tokens=8192,
             )
             result = parse_json_response(response)
         except AIProviderUnavailableError:
