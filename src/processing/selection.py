@@ -17,6 +17,9 @@ from . import deduplication, filtering
 from .filtering import BalancedDigestResult
 
 
+TOPIC_DEDUP_BATCH_SIZE = 24
+
+
 @dataclass
 class FilteringPipelineResult:
     """Counts before quotas, plus the final selection and its group statistics."""
@@ -144,6 +147,16 @@ class DigestSelector:
         if len(items) < 2:
             return items
 
+        merged: list[ContentItem] = []
+        for start in range(0, len(items), TOPIC_DEDUP_BATCH_SIZE):
+            batch = items[start:start + TOPIC_DEDUP_BATCH_SIZE]
+            merged.extend(await self._merge_topic_duplicates_batch(batch, log=log))
+        return merged
+
+    async def _merge_topic_duplicates_batch(
+        self, items: list[ContentItem], *, log: bool = True
+    ) -> list[ContentItem]:
+        """Deduplicate a bounded score-ordered batch with one model request."""
         items_text = deduplication.format_topic_items(items)
         try:
             response = await self._get_analyzer().client.complete(
