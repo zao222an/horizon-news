@@ -96,6 +96,20 @@
         "profile": "general-news"
       },
       {
+        "name": "Al Jazeera",
+        "url": "https://www.aljazeera.com/xml/rss/all.xml",
+        "enabled": true,
+        "category": "general-news",
+        "profile": "general-news"
+      },
+      {
+        "name": "NPR World",
+        "url": "https://feeds.npr.org/1004/rss.xml",
+        "enabled": true,
+        "category": "general-news",
+        "profile": "general-news"
+      },
+      {
         "name": "Google News - China and World",
         "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E5%9B%BD%E6%96%B0%E9%97%BB+OR+%E5%9B%BD%E9%99%85%E6%96%B0%E9%97%BB+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
         "enabled": true,
@@ -177,7 +191,7 @@
       },
       "general": {
         "name": "国内外热点",
-        "limit": 3,
+        "limit": 4,
         "categories": [
           "general-news"
         ]
