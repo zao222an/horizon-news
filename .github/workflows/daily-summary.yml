@@ -1,13 +1,6 @@
 name: Daily Horizon Summary
 
 on:
-  schedule:
-    # Avoid top-of-hour GitHub scheduler congestion.
-    - cron: '43 6 * * *'
-      timezone: "Asia/Shanghai"
-    # One-time scheduler probe. The job guard below skips all work for this entry.
-    - cron: '15 8 30 12 *'
-      timezone: "Asia/Shanghai"
   workflow_dispatch:
 
 concurrency:
@@ -16,7 +9,6 @@ concurrency:
 
 jobs:
   daily-summary:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '43 6 * * *'
     runs-on: ubuntu-latest
     permissions:
       contents: write
