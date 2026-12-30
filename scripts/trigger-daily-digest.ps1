@@ -17,7 +17,7 @@ function Write-Log {
 
 try {
     $cacheBuster = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-    $response = Invoke-WebRequest -Uri "$publishedUrl?v=$cacheBuster" `
+    $response = Invoke-WebRequest -Uri "${publishedUrl}?v=$cacheBuster" `
         -Headers @{ "User-Agent" = "Horizon-Daily-Scheduler" } `
         -TimeoutSec 20
     if ($response.StatusCode -eq 200) {
